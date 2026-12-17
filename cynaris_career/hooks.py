@@ -1,3 +1,7 @@
+doctype_list_js = {
+    "Job Applicant": "public/js/job_applicant_list.js"
+}
+
 app_name = "cynaris_career"
 app_title = "Cynaris Career"
 app_publisher = "Cynaris Solutions"
