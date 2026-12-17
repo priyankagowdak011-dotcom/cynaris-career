@@ -2,6 +2,8 @@ doctype_list_js = {
     "Job Applicant": "public/js/job_applicant_list.js"
 }
 
+app_include_css = "/assets/cynaris_career/css/pipeline_status.css"
+
 app_name = "cynaris_career"
 app_title = "Cynaris Career"
 app_publisher = "Cynaris Solutions"
