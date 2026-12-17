@@ -1,0 +1,38 @@
+
+/* Applicant Pipeline Status Styling */
+
+.indicator-pill {
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 4px 10px;
+}
+
+.indicator-pill.blue {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.indicator-pill.orange {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.indicator-pill.yellow {
+    background-color: #fef9c3;
+    color: #854d0e;
+}
+
+.indicator-pill.purple {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+}
+
+.indicator-pill.green {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.indicator-pill.red {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
