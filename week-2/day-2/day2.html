@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Pipeline</title>
+
+    <style>
+        .active {
+            color: green;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        p {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 id="heading">Interview Pipeline</h2>
+
+    <button id="changeBtn">Change Status</button>
+
+    <script>
+        // Select heading using getElementById
+        const heading = document.getElementById("heading");
+
+        // Select button using querySelector
+        const button = document.querySelector("#changeBtn");
+
+        // Handle button click
+        button.addEventListener("click", function() {
+            heading.innerHTML = "Technical Round 1";
+            heading.classList.add("active");
+        });
+
+        // Create a new HTML element
+        const newStage = document.createElement("p");
+
+        newStage.innerHTML = "HR Round";
+
+        // Add new element to the page
+        document.body.appendChild(newStage);
+
+        // Handle HR Round click
+        newStage.addEventListener("click", function() {
+            newStage.innerHTML = "Offered";
+        });
+    </script>
+
+</body>
+</html>
