@@ -1,11 +1,8 @@
-
 frappe.ui.form.on("Job Applicant", {
     refresh(frm) {
-        // Show button only for saved applicant records
+        // Update Pipeline Stage button
         if (!frm.is_new()) {
             frm.add_custom_button("Update Pipeline Stage", function () {
-
-                // Create a dialog to select a stage
                 const dialog = new frappe.ui.Dialog({
                     title: "Update Interview Stage",
                     fields: [
@@ -27,8 +24,6 @@ frappe.ui.form.on("Job Applicant", {
                     ],
                     primary_action_label: "Update",
                     primary_action(values) {
-
-                        // Call the existing Python API
                         frappe.call({
                             method: "cynaris_career.career_management.doctype.interview.interview.update_pipeline_stage",
                             args: {
@@ -41,7 +36,6 @@ frappe.ui.form.on("Job Applicant", {
                                         message: "Pipeline stage updated successfully!",
                                         indicator: "green"
                                     });
-
                                     frm.reload_doc();
                                     dialog.hide();
                                 }
@@ -49,9 +43,32 @@ frappe.ui.form.on("Job Applicant", {
                         });
                     }
                 });
-
                 dialog.show();
             });
+
+            // Generate AI Resume Summary button
+            if (frm.doc.resume_attachment) {
+                frm.add_custom_button("Generate AI Summary", function () {
+                    frappe.call({
+                        method: "cynaris_career.career_management.doctype.job_applicant.job_applicant.generate_resume_summary",
+                        args: {
+                            applicant_id: frm.doc.name
+                        },
+                        freeze: true,
+                        freeze_message: "Analysing resume with AI...",
+                        callback(response) {
+                            if (response.message && response.message.summary) {
+                                frappe.show_alert({
+                                    message: "AI Resume Summary generated successfully using " +
+                                        response.message.provider,
+                                    indicator: "green"
+                                });
+                                frm.reload_doc();
+                            }
+                        }
+                    });
+                });
+            }
         }
     }
 });

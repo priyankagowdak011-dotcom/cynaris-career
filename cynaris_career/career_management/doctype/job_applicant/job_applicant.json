@@ -9,7 +9,9 @@
   "section_break_r0vc",
   "applicant_name",
   "email",
-  "pipeline_stage"
+  "pipeline_stage",
+  "resume_attachment",
+  "ai_resume_summary"
  ],
  "fields": [
   {
@@ -35,6 +37,18 @@
    "label": "Pipeline Stage",
    "options": "Screening\nTechnical Round 1\nTechnical Round 2\nHR Round\nOffered\nRejected",
    "reqd": 1
+  },
+  {
+   "fieldname": "ai_resume_summary",
+   "fieldtype": "Long Text",
+   "label": "AI Resume Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resume_attachment",
+   "fieldtype": "Attach",
+   "label": "Upload Resume",
+   "description": "Upload the applicant's resume PDF or DOCX file"
   }
  ],
  "grid_page_length": 50,
