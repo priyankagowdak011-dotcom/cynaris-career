@@ -2,6 +2,7 @@
 import frappe
 from frappe.model.document import Document
 
+
 PIPELINE_STAGES = [
     "Screening",
     "Technical Round 1",
@@ -33,22 +34,26 @@ def update_pipeline_stage(applicant_id, stage):
         "applicant_id": applicant_id,
         "stage": stage,
     }
-
 @frappe.whitelist()
 def get_pipeline_stage_counts():
-    counts = {}
     today = frappe.utils.today()
 
-    for stage in PIPELINE_STAGES:
-        counts[stage] = frappe.db.count(
-            "Job Applicant",
-            filters={
-                "pipeline_stage": stage,
-                "creation": [
-                    "between",
-                    [today + " 00:00:00", today + " 23:59:59"]
-                ]
-            }
-        )
+    rows = frappe.db.sql(
+        """
+        SELECT pipeline_stage, COUNT(*) AS total
+        FROM `tabJob Applicant`
+        WHERE creation BETWEEN %s AND %s
+        GROUP BY pipeline_stage
+        """,
+        (today + " 00:00:00", today + " 23:59:59"),
+        as_dict=True,
+    )
+
+    counts = {stage: 0 for stage in PIPELINE_STAGES}
+
+    for row in rows:
+        if row.pipeline_stage in counts:
+            counts[row.pipeline_stage] = row.total
 
     return counts
+

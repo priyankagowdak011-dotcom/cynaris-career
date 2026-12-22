@@ -16,8 +16,6 @@ def generate_resume_summary(applicant_id):
     applicant.check_permission("write")
 
     if not applicant.resume_attachment:
-
-
         frappe.throw("Please upload a resume first.")
 
     file_name = frappe.db.get_value(
@@ -70,7 +68,6 @@ def generate_resume_summary(applicant_id):
 
     resume_text = resume_text[:15000]
 
-    # Structured prompt: analyse only information stated in the resume.
     prompt = f"""
 Analyse the following candidate resume.
 
@@ -118,10 +115,10 @@ RESUME:
             applicant.save()
             return {"summary": summary, "provider": "Groq"}
 
-        except Exception:
+        except Exception as e:
             frappe.log_error(
                 title="Groq Resume Analysis Failed",
-                message="Groq failed. Trying OpenRouter fallback.",
+                message=f"Groq API error: {type(e).__name__}: {str(e)}",
             )
 
     # Fallback provider: OpenRouter.
@@ -147,10 +144,10 @@ RESUME:
             applicant.save()
             return {"summary": summary, "provider": "OpenRouter"}
 
-        except Exception:
+        except Exception as e:
             frappe.log_error(
                 title="OpenRouter Resume Analysis Failed",
-                message="Both AI providers failed or returned an error.",
+                message=f"OpenRouter API error: {type(e).__name__}: {str(e)}",
             )
 
     frappe.throw(
